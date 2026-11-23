@@ -67,7 +67,12 @@ def test_saved_pipeline_prediction_explanation_and_input_validation(trained):
     assert result['label']=='positive'
     assert a.predict('awful terrible boring')['label']=='negative'
     assert result['positive_score']+result['negative_score']==pytest.approx(1)
-    assert all(t['contribution']>0 for t in result['terms'])
+    contributions={term['term']:term['contribution'] for term in result['terms']}
+    assert contributions['wonderful']>0 and contributions['excellent']>0
+    # Neutral words may carry tiny positive/negative weights on different platforms.
+    # This short fixture has fewer than eight matched features, so all are reported.
+    expected=float(a.model.decision_function(['wonderful excellent acting'])[0])
+    assert sum(contributions.values())+a.model.named_steps['classifier'].intercept_[0]==pytest.approx(expected)
     assert a.predict('zzqxxv')['status']=='insufficient_signal'
     for text in ['', '   ', 'x'*5001]:
         with pytest.raises(ValueError):a.predict(text)
