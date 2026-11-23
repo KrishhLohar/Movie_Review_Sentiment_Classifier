@@ -1,0 +1,8 @@
+requirement,component,evidence
+R7-01 permitted data and provenance,data and DATA_ATTRIBUTION.md,official UCI terms and hashes plus published-dataset test
+R7-02 validation/dedup/split,sentiment/training.py,duplicate conflict invalid Unicode and partition tests
+R7-03 train-only preprocessing,sentiment/training.py,quarantined vocabulary test
+R7-04 baseline and metrics,sentiment/training.py,reproducible metrics and identical test support test
+R7-05 saved-pipeline inference,sentiment/inference.py,persistence equivalence corruption and validation tests
+R7-06 error analysis and limitations,artifacts/report.json and frontend,browser metrics/errors and model report
+R7-07 usable local frontend,sentiment/web.py and static,API tests and browser positive negative OOV mobile checks

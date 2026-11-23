@@ -1,0 +1,7 @@
+{
+  "source_url": "https://archive.ics.uci.edu/static/public/331/sentiment+labelled+sentences.zip",
+  "archive_sha256": "afc26626d710899948693e1a61405dce197f57ffa719fa1130d346b4cc095343",
+  "selected_file": "imdb_labelled.txt",
+  "license": "CC BY 4.0",
+  "retrieved": "2026-11-23"
+}

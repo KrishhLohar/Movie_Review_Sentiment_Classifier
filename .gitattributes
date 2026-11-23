@@ -1,0 +1,5 @@
+*.pdf binary
+*.jpg binary
+*.joblib binary
+
+data/readme.txt binary
