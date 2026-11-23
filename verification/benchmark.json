@@ -1,0 +1,12 @@
+{
+  "scope": "Warm Python inference with feature contributions; excludes HTTP and browser time",
+  "iterations": 100,
+  "input_characters": 98,
+  "python": "3.12.13",
+  "platform": "Darwin",
+  "machine": "arm64",
+  "model_load_ms": 4.299582999010454,
+  "median_ms": 1.1994579990641796,
+  "p95_ms": 1.2644170001294697,
+  "limitations": "Single synthetic sentence and local machine; not general throughput or cold-start guarantee."
+}

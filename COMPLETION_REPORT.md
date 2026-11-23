@@ -27,3 +27,17 @@ README gives clean installation, run.sh, training and prediction commands, APIs,
 ## Limitations and acceptance
 
 Small selected English sentence corpus; no neutral class; no guarantee for full reviews, sarcasm, negation, mixed opinions or new domains. Exact duplicate control does not prove removal of near-duplicates or shared source-review/movie dependence (IDs unavailable). Scores are not calibrated. The UI is local-only, no auth/public production deployment. Software license selection remains with owner; dataset retains CC BY 4.0 attribution. Owner should independently run the frontend and record explicit acceptance; no automatic owner acceptance is claimed.
+
+## Publication and clean-environment evidence
+
+Private repository: https://github.com/KrishhLohar/Movie_Review_Sentiment_Classifier
+
+Verified implementation commit: 68d8bcb9e502956cff2bafd7555f3939bed389f5
+
+Clean Ubuntu/Python 3.12 CI passed dependency installation, all tests, independent fixed-config retraining, identical split/confusion matrices/metrics comparison, and dependency audit: https://github.com/KrishhLohar/Movie_Review_Sentiment_Classifier/actions/runs/45164925643
+
+A platform-specific test assumption that all words in a positive result must have positive weights was corrected. The replacement verifies that feature contributions and intercept reconstruct the actual decision score. Application model configuration was not tuned against the holdout.
+
+Measured local inference benchmark: 100 iterations on one synthetic 98-character sentence, macOS arm64/Python 3.12.13. Median 1.199 ms, p95 1.264 ms; trusted model load 4.300 ms. Excludes HTTP/browser and is not a broad throughput guarantee. Reproduction script and JSON evidence are supplied.
+
+The v1.0.0 release includes source, trusted artifacts and this separate handover record. The original master handbook is retained unchanged. Final owner acceptance remains pending.
